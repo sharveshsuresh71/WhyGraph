@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Line, OrbitControls } from "@react-three/drei";
@@ -124,7 +124,7 @@ export default function WhyGraphLanding() {
           <div className="wg-drift-orbit wg-drift-orbit-b" />
           <header className="wg-drift-header">
             <a className="wg-drift-logo" href="#" aria-label="WhyGraph home">
-              <span className="wg-drift-logo-icon"><Network size={19} /></span>
+              <span className="wg-drift-logo-icon"><img src="/whygraph-logo.png.jpg" alt="WhyGraph" /></span>
               <span>WHYGRAPH<span className="wg-drift-logo-dot">.</span></span>
             </a>
             <nav>
@@ -199,3 +199,4 @@ export default function WhyGraphLanding() {
     </main>
   );
 }
+
