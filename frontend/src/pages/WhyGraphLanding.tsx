@@ -94,7 +94,9 @@ export default function WhyGraphLanding() {
         if (!track.current) return;
         const rect = track.current.getBoundingClientRect();
         const distance = rect.height - window.innerHeight;
-        setProgress(distance > 0 ? clamp(-rect.top / distance) : 0);
+        const scrollable = Math.max(1, distance);
+        const nextProgress = clamp(Math.max(0, -rect.top) / scrollable);
+        setProgress(nextProgress);
       });
     };
     update();
