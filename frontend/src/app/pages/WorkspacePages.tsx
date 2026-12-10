@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useAuth } from "@clerk/react";
 import {
   Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit,
   CheckCircle2, Clock3, Database, Download, FileText, GitBranch, Info,
@@ -87,6 +88,7 @@ export default function WorkspacePages({
   active: string;
   onBack: () => void;
 }) {
+  const { getToken } = useAuth();
   const [question, setQuestion] = useState("Why did I choose Postgres?");
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [askLoading, setAskLoading] = useState(false);
@@ -150,9 +152,11 @@ export default function WorkspacePages({
     setAskError("");
     setAnswer(null);
     try {
+      const token = await getToken();
       const response = await fetch(`${API}/api/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         body: JSON.stringify({ question: question.trim() }),
       });
       const data = await response.json();
@@ -562,4 +566,6 @@ export default function WorkspacePages({
     </div>
   );
 }
+
+
 
