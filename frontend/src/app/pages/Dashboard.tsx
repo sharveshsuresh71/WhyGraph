@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useAuth, UserButton } from "@clerk/react";
 import {
   ArrowUpRight, Bell, BookOpen, BrainCircuit, ChevronDown, CircleHelp,
   Clock3, Command, FileText, GitBranch, HeartPulse, LayoutDashboard,
@@ -29,6 +30,7 @@ const navigation = [
 ];
 
 export default function Dashboard() {
+  const { getToken } = useAuth();
   const [active, setActive] = useState("Overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -39,17 +41,24 @@ export default function Dashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/dashboard`, { signal: controller.signal })
-      .then((response) => {
+    const loadDashboard = async () => {
+      try {
+        const token = await getToken();
+        if (!token) throw new Error("Sign in to load your workspace.");
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/dashboard`, {
+          signal: controller.signal,
+          headers: { Authorization: `Bearer ${token}` },
+        });
         if (!response.ok) throw new Error("Dashboard API unavailable");
-        return response.json();
-      })
-      .then((data) => setDashboardData(data))
-      .catch((error) => {
-        if (error.name !== "AbortError") console.error("WhyGraph dashboard:", error);
-      });
+        const data = await response.json();
+        setDashboardData(data);
+      } catch (error) {
+        if (error instanceof Error && error.name !== "AbortError") console.error("WhyGraph dashboard:", error);
+      }
+    };
+    void loadDashboard();
     return () => controller.abort();
-  }, []);
+  }, [getToken]);
 
   const stats = [
     { label: "Knowledge items", value: String(dashboardData.total_entities), icon: FileText, tone: "blue" },
@@ -110,7 +119,7 @@ export default function Dashboard() {
             <button className="wgo-search"><Search size={16}/><span>Search your knowledge</span><kbd><Command size={11}/> K</kbd></button>
             <button className="wgo-top-icon" aria-label="Help"><CircleHelp size={18}/></button>
             <button className="wgo-top-icon" aria-label="Notifications"><Bell size={18}/></button>
-            <span className="wgo-user">W</span>
+            <UserButton />
           </div>
         </header>
 
@@ -166,7 +175,7 @@ export default function Dashboard() {
                     <button type="submit" aria-label="Ask WhyGraph"><ArrowUpRight size={18}/></button>
                   </form>
                   <div className="wgo-try"><span>Try:</span><button onClick={() => setQuestion("What changed my mind?")}>What changed my mind?</button></div>
-                  <div className="wgo-ask-foot"><ShieldCheck size={14}/> Answers grounded in your local graph</div>
+                  <div className="wgo-ask-foot"><ShieldCheck size={14}/> Answers grounded in your private graph</div>
                 </article>
               </section>
 
@@ -181,12 +190,12 @@ export default function Dashboard() {
                 </article>
                 <article className="wgo-panel wgo-health-panel">
                   <div className="wgo-panel-head"><div><span className="wgo-panel-label">SYSTEM STATUS</span><h2>Graph health</h2></div><HeartPulse size={18}/></div>
-                  <div className="wgo-health-status"><span className={`wgo-health-dot ${dashboardData.database === "connected" ? "online" : ""}`}/><span><strong>{dashboardData.database === "connected" ? "Relate is connected" : "Relate database"}</strong><small>{dashboardData.database}</small></span></div>
-                  <div className="wgo-health-row"><span>Storage</span><strong>Local Relate file</strong></div>
+                  <div className="wgo-health-status"><span className={`wgo-health-dot ${dashboardData.database === "connected" ? "online" : ""}`}/><span><strong>{dashboardData.database === "connected" ? "Neon is connected" : "Neon database"}</strong><small>{dashboardData.database}</small></span></div>
+                  <div className="wgo-health-row"><span>Storage</span><strong>Neon PostgreSQL</strong></div>
                   <button className="wgo-link" onClick={() => setActive("Graph Health")}>View graph health <ArrowUpRight size={14}/></button>
                 </article>
               </section>
-              <div className="wgo-demo-note"><ShieldCheck size={14}/> Counts come from your local Relate graph. Demonstration records are identified in evidence views.</div>
+              <div className="wgo-demo-note"><ShieldCheck size={14}/> Counts come from your your private graph. Demonstration records are identified in evidence views.</div>
             </div>
           ) : <WorkspacePages active={active} onBack={() => setActive("Overview")}/>}
         </div>

@@ -1,5 +1,8 @@
-﻿
-import { useEffect, useMemo, useState } from "react";
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useAuth } from "@clerk/react";
+import type { Group } from "three";
 import { Canvas } from "@react-three/fiber";
 import { Float, Html, Line, OrbitControls, Stars } from "@react-three/drei";
 
@@ -111,7 +114,21 @@ function GraphLinks({
   );
 }
 
+function GraphMotion({ children }: { children: ReactNode }) {
+  const group = useRef<Group>(null);
+
+  useFrame(({ clock }, delta) => {
+    if (!group.current) return;
+
+    group.current.rotation.y += Math.min(delta, 0.05) * 0.12;
+    group.current.rotation.x = Math.sin(clock.elapsedTime * 0.25) * 0.035;
+  });
+
+  return <group ref={group}>{children}</group>;
+}
+
 export default function GraphScene() {
+  const { getToken } = useAuth();
   const [graph, setGraph] = useState<GraphResponse>({
     nodes: [],
     edges: [],
@@ -122,28 +139,29 @@ export default function GraphScene() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/graph`, {
-      signal: controller.signal,
-    })
-      .then((response) => {
+    const load = async () => {
+      try {
+        const token = await getToken();
+        if (!token) throw new Error("Sign in to load your graph.");
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/graph`, {
+          signal: controller.signal,
+          headers: { Authorization: `Bearer ${token}` },
+        });
         if (!response.ok) {
           throw new Error(`Graph API returned ${response.status}`);
         }
-        return response.json();
-      })
-      .then((data: GraphResponse) => {
+        const data = await response.json() as GraphResponse;
         setGraph(data);
         setError("");
-      })
-      .catch((err: Error) => {
-        if (err.name !== "AbortError") {
-          setError(err.message);
-        }
-      })
-      .finally(() => setLoading(false));
-
+      } catch (err) {
+        if (err instanceof Error && err.name !== "AbortError") setError(err.message);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+    void load();
     return () => controller.abort();
-  }, []);
+  }, [getToken]);
 
   const positions = useMemo(() => {
     const map = new Map<string, [number, number, number]>();
@@ -166,7 +184,7 @@ export default function GraphScene() {
   return (
     <div style={{ width: "100%", height: "100%", minHeight: 360, position: "relative" }}>
       <div style={{ position: "absolute", zIndex: 2, top: 10, left: 12, color: "#94a3b8", fontSize: 11 }}>
-        {graph.nodes.length} nodes Â· {graph.edges.length} relationships Â· Live Relate data
+        {graph.nodes.length} nodes Â· {graph.edges.length} relationships Â· Live Neon data
       </div>
 
       <Canvas camera={{ position: [0, 1.5, 8], fov: 48 }}>
@@ -174,7 +192,8 @@ export default function GraphScene() {
         <pointLight position={[5, 5, 5]} intensity={1.4} />
         <Stars radius={45} depth={30} count={900} factor={2} fade />
 
-        <GraphLinks edges={graph.edges} positions={positions} />
+        <GraphMotion>
+          <GraphLinks edges={graph.edges} positions={positions} />
 
         {graph.nodes.map((node) => {
           const position = positions.get(String(node.id));
@@ -188,14 +207,14 @@ export default function GraphScene() {
             />
           );
         })}
+          </GraphMotion>
 
         <OrbitControls
           enablePan
           enableZoom
           minDistance={4}
           maxDistance={16}
-          autoRotate
-          autoRotateSpeed={0.35}
+          autoRotate={false}
         />
       </Canvas>
     </div>

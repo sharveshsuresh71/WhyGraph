@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { useAuth } from "@clerk/react";
 import {
   Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit,
@@ -89,6 +89,13 @@ export default function WorkspacePages({
   onBack: () => void;
 }) {
   const { getToken } = useAuth();
+  const apiFetch = async (url: string, init: RequestInit = {}) => {
+    const token = await getToken();
+    if (!token) throw new Error("Your sign-in session is unavailable. Please sign in again.");
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${token}`);
+    return fetch(url, { ...init, headers });
+  };
   const [question, setQuestion] = useState("Why did I choose Postgres?");
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [askLoading, setAskLoading] = useState(false);
@@ -113,8 +120,8 @@ export default function WorkspacePages({
     setGraphLoading(true);
     setGraphError("");
     try {
-      const response = await fetch(`${API}/api/graph`);
-      if (!response.ok) throw new Error("Could not load the Relate graph.");
+      const response = await apiFetch(`${API}/api/graph`);
+      if (!response.ok) throw new Error("Could not load the private graph.");
       setGraph(await response.json());
     } catch (error) {
       setGraphError(error instanceof Error ? error.message : "Backend unavailable.");
@@ -127,7 +134,7 @@ export default function WorkspacePages({
     setNotesLoading(true);
     setNoteError("");
     try {
-      const response = await fetch(`${API}/api/notes`);
+      const response = await apiFetch(`${API}/api/notes`);
       if (!response.ok) throw new Error("Could not load saved notes.");
       const data = await response.json();
       setNotes(data.items || []);
@@ -152,11 +159,9 @@ export default function WorkspacePages({
     setAskError("");
     setAnswer(null);
     try {
-      const token = await getToken();
-      const response = await fetch(`${API}/api/ask`, {
+      const response = await apiFetch(`${API}/api/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         body: JSON.stringify({ question: question.trim() }),
       });
       const data = await response.json();
@@ -176,14 +181,14 @@ export default function WorkspacePages({
     setMessage("");
     setNoteError("");
     try {
-      const response = await fetch(`${API}/api/notes`, {
+      const response = await apiFetch(`${API}/api/notes`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title: title.trim(), content: content.trim(), source_type: "manual" }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || "Could not save note.");
-      setMessage(`Saved â€œ${title.trim()}â€ to your local graph.`);
+      setMessage(`Saved â€œ${title.trim()}â€ to your private graph.`);
       setTitle("");
       setContent("");
       await loadNotes();
@@ -217,7 +222,7 @@ export default function WorkspacePages({
       if (!entries.length) throw new Error("No importable notes or bookmarks were found.");
       let count = 0;
       for (const entry of entries) {
-        const response = await fetch(`${API}/api/notes`, {
+        const response = await apiFetch(`${API}/api/notes`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -229,7 +234,7 @@ export default function WorkspacePages({
         if (!response.ok) throw new Error(`Import stopped after ${count} record(s).`);
         count++;
       }
-      setImportMessage(`Imported ${count} record(s) into your local Relate database.`);
+      setImportMessage(`Imported ${count} record(s) into your private Neon database.`);
     } catch (error) {
       setImportMessage(error instanceof Error ? error.message : "Import failed.");
     } finally {
@@ -241,7 +246,7 @@ export default function WorkspacePages({
   async function exportGraph() {
     setExportError("");
     try {
-      const response = await fetch(`${API}/api/graph`);
+      const response = await apiFetch(`${API}/api/graph`);
       if (!response.ok) throw new Error("Could not export graph.");
       const data = await response.json();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -273,7 +278,7 @@ export default function WorkspacePages({
             <form onSubmit={ask} className="wg-ask-form">
               <textarea value={question} onChange={e => setQuestion(e.target.value)} placeholder="Why did I make this decision?" rows={3} />
               <div className="wg-ask-form-footer">
-                <span><LockKeyhole size={13} /> Queried against your local Relate graph</span>
+                <span><LockKeyhole size={13} /> Queried against your your private graph</span>
                 <button className="wg-primary-button" type="submit" disabled={askLoading || !question.trim()}>
                   {askLoading ? "Searching graphâ€¦" : "Ask graph"} <ArrowUpRight size={16} />
                 </button>
@@ -294,7 +299,7 @@ export default function WorkspacePages({
             <span className="wg-card-kicker">EVIDENCE, NOT GUESSES</span>
             <h2>Answers should show their work.</h2>
             <p>WhyGraph grounds responses in records and relationships it can retrieve. Review the evidence and query before drawing conclusions.</p>
-            <div className="wg-aside-rule"><ShieldCheck size={16}/><span>Source-backed answers from your local graph</span></div>
+            <div className="wg-aside-rule"><ShieldCheck size={16}/><span>Source-backed answers from your private graph</span></div>
             <div className="wg-aside-rule"><GitBranch size={16}/><span>Inspect supporting records and graph context</span></div>
           </Panel>
         </div>
@@ -333,18 +338,18 @@ export default function WorkspacePages({
   if (active === "Explore Graph") {
     return (
       <div className="wg-page">
-        <PageHeading eyebrow="VISUAL KNOWLEDGE MAP" title="Explore your connections" description="Move through the people, notes, decisions and topics stored in your Relate graph." icon={Network} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh graph</button>} />
+        <PageHeading eyebrow="VISUAL KNOWLEDGE MAP" title="Explore your connections" description="Move through the people, notes, decisions and topics stored in your private graph." icon={Network} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh graph</button>} />
         <div className="wg-inline-metrics">
           <div><span>Nodes</span><strong>{graph?.node_count ?? "â€”"}</strong></div>
           <div><span>Relationships</span><strong>{graph?.relationship_count ?? "â€”"}</strong></div>
-          <div><span>Storage</span><strong>Local Relate</strong></div>
+          <div><span>Storage</span><strong>Neon PostgreSQL</strong></div>
         </div>
         <Panel className="wg-explorer-panel">
           <div className="wg-explorer-toolbar"><div><span className="wg-card-kicker">LIVE GRAPH VIEW</span><h2>Your knowledge universe</h2></div><MetaPill tone="green"><span className="wg-status-dot"/> {graphLoading ? "Refreshing" : graphError ? "Connection issue" : "Graph view"}</MetaPill></div>
           <GraphScene />
           <div className="wg-graph-legend"><span><i className="person"/> People</span><span><i className="topic"/> Topics</span><span><i className="decision"/> Decisions</span><span><i className="source"/> Sources</span></div>
           {graphError && <div className="wg-alert error"><XCircle size={16}/>{graphError}</div>}
-          <p className="wg-graph-caption">The visualization uses records returned by your local graph API. Select and rotate the scene to inspect the network.</p>
+          <p className="wg-graph-caption">The visualization uses records returned by your private graph API. Select and rotate the scene to inspect the network.</p>
         </Panel>
         {backButton}
       </div>
@@ -354,7 +359,7 @@ export default function WorkspacePages({
   if (active === "My Knowledge") {
     return (
       <div className="wg-page">
-        <PageHeading eyebrow="YOUR PRIVATE LIBRARY" title="My Knowledge" description="Capture an idea, decision or useful piece of context in your persistent local graph." icon={BookOpen} />
+        <PageHeading eyebrow="YOUR PRIVATE LIBRARY" title="My Knowledge" description="Capture an idea, decision or useful piece of context in your persistent private graph." icon={BookOpen} />
         <div className="wg-knowledge-layout">
           <Panel className="wg-note-editor">
             <div className="wg-panel-heading"><div><span className="wg-card-kicker">CAPTURE SOMETHING</span><h2>New knowledge note</h2></div><span className="wg-panel-icon violet"><Plus size={18}/></span></div>
@@ -371,9 +376,9 @@ export default function WorkspacePages({
           </Panel>
           <div className="wg-notes-column">
             <div className="wg-list-heading"><div><span className="wg-card-kicker">YOUR RECORDS</span><h2>Saved notes <span>{notes.length}</span></h2></div><button className="wg-icon-action" onClick={() => void loadNotes()} aria-label="Refresh notes"><RefreshCw size={16}/></button></div>
-            {notesLoading && <div className="wg-loading-line"><span/>Loading notes from Relateâ€¦</div>}
+            {notesLoading && <div className="wg-loading-line"><span/>Loading notes from Neonâ€¦</div>}
             {noteError && <div className="wg-alert error"><XCircle size={16}/>{noteError}</div>}
-            {!notesLoading && notes.length === 0 && <Panel><EmptyState icon={FileText} title="Your library is ready" description="Create your first note. It will appear here after it is saved to Relate."/></Panel>}
+            {!notesLoading && notes.length === 0 && <Panel><EmptyState icon={FileText} title="Your library is ready" description="Create your first note. It will appear here after it is saved to Neon."/></Panel>}
             {notes.map(note => (
               <article className="wg-note-card" key={note.id}>
                 <div className="wg-note-card-top"><span className="wg-note-type-icon"><FileText size={17}/></span><MetaPill tone="violet">{note.source_type || "note"}</MetaPill></div>
@@ -396,7 +401,7 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="PEOPLE IN YOUR GRAPH" title="People" description="See the people represented in your records and the relationships attached to them." icon={Users} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh</button>}/>
         {graphError && <div className="wg-alert error"><XCircle size={16}/>{graphError}</div>}
-        {graphLoading && <div className="wg-loading-line"><span/>Reading people from Relateâ€¦</div>}
+        {graphLoading && <div className="wg-loading-line"><span/>Reading people from Neonâ€¦</div>}
         <div className="wg-people-grid">
           {people.map(person => {
             const links = edges.filter(e => e.source === person.id || e.target === person.id);
@@ -417,7 +422,7 @@ export default function WorkspacePages({
             );
           })}
         </div>
-        {!graphLoading && people.length === 0 && <Panel><EmptyState icon={Users} title="No people in the graph yet" description="People will appear here when person records and relationships are added to Relate."/></Panel>}
+        {!graphLoading && people.length === 0 && <Panel><EmptyState icon={Users} title="No people in the graph yet" description="People will appear here when person records and relationships are added to Neon."/></Panel>}
         {backButton}
       </div>
     );
@@ -490,7 +495,7 @@ export default function WorkspacePages({
     const maxRelation = Math.max(1, ...relationTypes.map(type => edges.filter(e => e.relationship === type).length));
     return (
       <div className="wg-page">
-        <PageHeading eyebrow="DATABASE INSPECTION" title="Graph health" description="A structural snapshot of the graph returned by your local Relate API." icon={Activity} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh metrics</button>}/>
+        <PageHeading eyebrow="DATABASE INSPECTION" title="Graph health" description="A structural snapshot of the graph returned by your private Neon API." icon={Activity} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh metrics</button>}/>
         {graphError && <div className="wg-alert error"><XCircle size={16}/>{graphError}</div>}
         {graphLoading && <div className="wg-loading-line"><span/>Checking graph structureâ€¦</div>}
         {graph && <>
@@ -517,7 +522,7 @@ export default function WorkspacePages({
   if (active === "Import Data") {
     return (
       <div className="wg-page">
-        <PageHeading eyebrow="BRING YOUR CONTEXT TOGETHER" title="Import data" description="Add Markdown notes, plain text files or exported browser bookmarks to your local graph." icon={Upload}/>
+        <PageHeading eyebrow="BRING YOUR CONTEXT TOGETHER" title="Import data" description="Add Markdown notes, plain text files or exported browser bookmarks to your private graph." icon={Upload}/>
         <div className="wg-import-layout">
           <Panel className="wg-import-main">
             <div className="wg-upload-illustration"><span><Upload size={27}/></span><i/><i/><i/></div>
@@ -535,7 +540,7 @@ export default function WorkspacePages({
             <span className="wg-card-kicker">IMPORT BEHAVIOUR</span><h2>What happens to your file?</h2>
             <div className="wg-import-step"><span>01</span><div><strong>Read locally</strong><p>The selected file is opened by your browser.</p></div></div>
             <div className="wg-import-step"><span>02</span><div><strong>Convert to records</strong><p>Text files become notes. HTML links become bookmark notes.</p></div></div>
-            <div className="wg-import-step"><span>03</span><div><strong>Save in Relate</strong><p>Records are sent to the local WhyGraph API.</p></div></div>
+            <div className="wg-import-step"><span>03</span><div><strong>Save to Neon</strong><p>Records are sent to the WhyGraph API.</p></div></div>
             <div className="wg-notice-banner compact"><Info size={16}/><span>Current import stores notes and bookmarks. It does not automatically extract entities or relationships.</span></div>
           </Panel>
         </div>
@@ -549,8 +554,8 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="PRIVACY AND CONTROL" title="Settings" description="Understand where your knowledge lives and export the graph when you need it." icon={ShieldCheck}/>
         <div className="wg-settings-grid">
-          <Panel className="wg-setting-card"><span className="wg-setting-icon green"><LockKeyhole size={20}/></span><span className="wg-card-kicker">STORAGE</span><h2>Local-first by design</h2><p>WhyGraph connects to the local Relate database through the configured backend. The current workflow does not require a cloud account.</p><MetaPill tone="green">Local backend</MetaPill></Panel>
-          <Panel className="wg-setting-card"><span className="wg-setting-icon violet"><Database size={20}/></span><span className="wg-card-kicker">GRAPH ENGINE</span><h2>Relate database</h2><p>Your graph nodes and relationships are stored in the persistent Relate store used by the backend.</p><button className="wg-text-action" onClick={() => void loadGraph()}>Check graph status <ArrowRight size={15}/></button>{graph && <MetaPill tone="green">{graph.node_count} nodes Â· {graph.relationship_count} edges</MetaPill>}</Panel>
+          <Panel className="wg-setting-card"><span className="wg-setting-icon green"><LockKeyhole size={20}/></span><span className="wg-card-kicker">STORAGE</span><h2>Local-first by design</h2><p>WhyGraph connects to the private Neon database through the configured backend. The current workflow does not require a cloud account.</p><MetaPill tone="green">Local backend</MetaPill></Panel>
+          <Panel className="wg-setting-card"><span className="wg-setting-icon violet"><Database size={20}/></span><span className="wg-card-kicker">GRAPH ENGINE</span><h2>Neon database</h2><p>Your graph nodes and relationships are stored in the persistent Neon PostgreSQL database used by the backend.</p><button className="wg-text-action" onClick={() => void loadGraph()}>Check graph status <ArrowRight size={15}/></button>{graph && <MetaPill tone="green">{graph.node_count} nodes Â· {graph.relationship_count} edges</MetaPill>}</Panel>
           <Panel className="wg-setting-card wg-export-card"><span className="wg-setting-icon blue"><Download size={20}/></span><span className="wg-card-kicker">PORTABILITY</span><h2>Export your graph</h2><p>Download the current graph response as a JSON file containing the available nodes and relationships.</p><button className="wg-primary-button" onClick={() => void exportGraph()}>Export JSON <Download size={16}/></button>{exportError && <div className="wg-alert error"><XCircle size={15}/>{exportError}</div>}</Panel>
         </div>
         <Panel className="wg-transparency-panel"><div className="wg-panel-icon violet"><Info size={18}/></div><div><h3>Data transparency</h3><p>The demonstration graph includes fictional sample records. Imported and manually created notes are saved as graph records. Review evidence labels before treating demo content as personal history.</p></div></Panel>

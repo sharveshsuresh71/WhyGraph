@@ -1,4 +1,6 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
+
 
 .wg-drift {
   --ink: #201a31;
@@ -110,8 +112,7 @@
 }
 
 
-/* WHYGRAPH LANDING TYPOGRAPHY â€” editorial display + clean readable body */
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
+/* WHYGRAPH LANDING TYPOGRAPHY Ã¢â‚¬â€ editorial display + clean readable body */
 
 .wg-drift {
   font-family: "Manrope", "Segoe UI", sans-serif !important;
@@ -699,3 +700,44 @@ body {
   display: flex;
 }
 
+
+
+/* WHYGRAPH SCROLL REPAIR 2026 */
+
+.wg-drift-chapter {
+  visibility: visible;
+  animation: wg-chapter-reveal .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes wg-chapter-reveal {
+  from {
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+  to {
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.wg-drift-story {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+  min-height: 570px;
+}
+
+.wg-drift-features {
+  display: grid;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+}
+
+.wg-drift-footer {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  position: relative;
+}

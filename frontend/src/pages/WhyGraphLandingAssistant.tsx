@@ -1,4 +1,5 @@
-﻿import { useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { useAuth } from "@clerk/react";
 import {
   MessageSquare,
   X,
@@ -23,6 +24,7 @@ type Reply = {
 };
 
 export default function WhyGraphLandingAssistant() {
+  const { getToken } = useAuth();
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
@@ -53,9 +55,14 @@ export default function WhyGraphLandingAssistant() {
     setLoading(true);
 
     try {
+      const token = await getToken();
+      if (!token) throw new Error("Sign in to ask questions about your private knowledge. Open the workspace to sign in.");
       const response = await fetch(`${API}/api/ask`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
         body: JSON.stringify({ question: prompt })
       });
 
