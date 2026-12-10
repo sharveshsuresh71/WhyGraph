@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Line, OrbitControls } from "@react-three/drei";
-import { ArrowDown, ArrowUpRight, Network, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import "./WhyGraphLanding.css";
 
 type Point3 = [number, number, number];
