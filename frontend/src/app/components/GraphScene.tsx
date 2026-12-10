@@ -1,10 +1,10 @@
-
+﻿
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useAuth } from "@clerk/react";
 import type { Group } from "three";
 import { Canvas } from "@react-three/fiber";
-import { Float, Html, Line, OrbitControls, Stars } from "@react-three/drei";
+import { Float, Text, Line, OrbitControls, Stars } from "@react-three/drei";
 
 type GraphNode = {
   id: string | number;
@@ -64,26 +64,22 @@ function GraphPoint({
             roughness={0.3}
           />
         </mesh>
-        <Html center distanceFactor={9} style={{ pointerEvents: "none" }}>
-          <div
-            style={{
-              color: "#e2e8f0",
-              fontSize: "10px",
-              whiteSpace: "nowrap",
-              background: "rgba(8, 15, 32, 0.72)",
-              padding: "3px 6px",
-              borderRadius: "5px",
-              border: "1px solid rgba(148,163,184,0.2)",
-            }}
-          >
-            {node.label}
-          </div>
-        </Html>
+
+        <Text
+          position={[0, 0.23, 0]}
+          fontSize={0.12}
+          color="#e2e8f0"
+          anchorX="center"
+          anchorY="bottom"
+          outlineWidth={0.008}
+          outlineColor="#080f20"
+        >
+          {node.label}
+        </Text>
       </group>
     </Float>
   );
 }
-
 function GraphLinks({
   edges,
   positions,
@@ -174,7 +170,7 @@ export default function GraphScene() {
   }, [graph.nodes]);
 
   if (loading) {
-    return <div style={{ minHeight: 300, display: "grid", placeItems: "center", color: "#94a3b8" }}>Loading your knowledge graphâ€¦</div>;
+    return <div style={{ minHeight: 300, display: "grid", placeItems: "center", color: "#94a3b8" }}>Loading your knowledge graphÃ¢â‚¬Â¦</div>;
   }
 
   if (error || graph.nodes.length === 0) {
@@ -184,7 +180,7 @@ export default function GraphScene() {
   return (
     <div style={{ width: "100%", height: "100%", minHeight: 360, position: "relative" }}>
       <div style={{ position: "absolute", zIndex: 2, top: 10, left: 12, color: "#94a3b8", fontSize: 11 }}>
-        {graph.nodes.length} nodes Â· {graph.edges.length} relationships Â· Live Neon data
+        {graph.nodes.length} nodes Ã‚Â· {graph.edges.length} relationships Ã‚Â· Live Neon data
       </div>
 
       <Canvas camera={{ position: [0, 1.5, 8], fov: 48 }}>
@@ -220,5 +216,6 @@ export default function GraphScene() {
     </div>
   );
 }
+
 
 
