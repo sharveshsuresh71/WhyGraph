@@ -1,0 +1,11 @@
+:root{font-family:"DM Sans","Segoe UI",sans-serif;color:#211a32;background:#f1edf8;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}
+*{box-sizing:border-box}
+html,body,#root{width:100%;min-width:320px;min-height:100%;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#f1edf8}
+body{min-height:100vh;overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4,p{margin-top:0}
+#root{display:block;min-height:100vh;width:100%;max-width:none;text-align:left;border:0}
+:focus-visible{outline:2px solid #8a6bc9;outline-offset:3px}

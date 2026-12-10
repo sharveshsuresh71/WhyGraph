@@ -1,0 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+.wg-drift {
+  --ink: #201a31;
+  --muted: #665d7b;
+  --purple: #7558bb;
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  color: var(--ink);
+  background: #eee9f8;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+.wg-drift * { box-sizing: border-box; }
+.wg-drift a { color: inherit; text-decoration: none; }
+.wg-drift-track { height: 520vh; position: relative; background: #e9e3f6; }
+.wg-drift-view {
+  position: sticky; top: 0; height: 100svh; min-height: 640px;
+  overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg,#f4f0fc 0%,#e7def6 48%,#d8ccef 100%);
+}
+.wg-drift-sky {
+  position: absolute; inset: -12%; z-index: -2;
+  background:
+    radial-gradient(ellipse at 72% 45%,rgba(255,255,255,.95),transparent 34%),
+    radial-gradient(ellipse at 85% 18%,rgba(177,153,228,.55),transparent 35%),
+    radial-gradient(ellipse at 10% 80%,rgba(188,168,229,.55),transparent 42%),
+    linear-gradient(125deg,#f5f1fc,#e5dcf5 55%,#d8ccef);
+  animation: wg-sky-drift 18s ease-in-out infinite alternate;
+}
+@keyframes wg-sky-drift { to { transform: scale(1.08) translate3d(1%,-1%,0); } }
+.wg-drift-orbit { position:absolute; z-index:-1; border:1px solid rgba(111,83,173,.13); border-radius:50%; pointer-events:none; }
+.wg-drift-orbit-a { width:70vw;height:70vw;right:-14vw;top:-17vw; }
+.wg-drift-orbit-b { width:48vw;height:48vw;right:-3vw;top:-6vw; }
+.wg-drift-header {
+  position:absolute;z-index:10;top:25px;left:5%;right:5%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.wg-drift-logo { display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.07em; }
+.wg-drift-logo-icon { width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(32,26,49,.25);border-radius:50%; }
+.wg-drift-logo-dot { color:#805fc5; }
+.wg-drift-header nav { display:flex;align-items:center;gap:30px;font:10px "DM Mono",monospace;letter-spacing:.1em; }
+.wg-drift-header nav a { opacity:.72;transition:opacity .2s; }
+.wg-drift-header nav a:hover { opacity:1; }
+.wg-drift-header nav .wg-drift-enter { display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid rgba(32,26,49,.35);border-radius:40px;opacity:1; }
+.wg-drift-hero-copy { position:absolute;z-index:5;left:9%;top:25%;width:min(42%,520px);transition:opacity .3s; }
+.wg-drift-eyebrow { display:inline-flex;align-items:center;gap:9px;font:10px "DM Mono",monospace;letter-spacing:.13em;color:#62517f; }
+.wg-drift-hero-copy h1 { margin:24px 0 18px;font-size:clamp(48px,6.2vw,92px);line-height:.94;letter-spacing:-.085em;font-weight:600;color:#201a31; }
+.wg-drift-hero-copy h1 em { color:#795dbb;font-style:normal; }
+.wg-drift-hero-copy p { max-width:390px;margin:0;color:#655d78;font-size:16px;line-height:1.75; }
+.wg-drift-scroll { display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:10px "DM Mono",monospace;letter-spacing:.1em; }
+.wg-drift-scroll svg { animation:wg-bob 1.6s ease-in-out infinite; }
+@keyframes wg-bob { 50% { transform:translateY(5px); } }
+.wg-drift-3d { position:absolute;z-index:2;right:5%;top:12%;width:52%;height:70%;filter:drop-shadow(0 28px 45px rgba(76,55,135,.2)); }
+.wg-drift-3d canvas { display:block;width:100%;height:100%; }
+.wg-drift-graph-label { position:absolute;right:7%;bottom:8%;font:9px "DM Mono",monospace;letter-spacing:.12em;color:#766895; }
+.wg-drift-word-wrap { position:absolute;z-index:3;left:8%;bottom:9%;width:82%;pointer-events:none;overflow:hidden; }
+.wg-drift-word { color:rgba(48,36,75,.09);font-size:clamp(76px,14vw,205px);font-weight:700;line-height:.8;letter-spacing:-.095em;white-space:nowrap;animation:wg-word-in .65s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes wg-word-in { from { opacity:0;transform:translateY(28px); } to { opacity:1;transform:translateY(0); } }
+.wg-drift-chapter { position:absolute;z-index:6;right:9%;bottom:20%;width:min(330px,28%);padding:22px 24px;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(250,247,255,.68);box-shadow:0 20px 60px rgba(63,44,104,.09);backdrop-filter:blur(18px);transition:opacity .25s; }
+.wg-drift-chapter > span { font:9px "DM Mono",monospace;letter-spacing:.1em;color:#8069ad; }
+.wg-drift-chapter h2 { margin:13px 0 10px;font-size:clamp(23px,2.2vw,32px);line-height:1.05;letter-spacing:-.06em;color:#211a32; }
+.wg-drift-chapter p { margin:0;color:#6d637f;font-size:12px;line-height:1.7; }
+.wg-drift-progress { position:absolute;z-index:7;left:5%;top:47%;display:flex;flex-direction:column;gap:15px;font:10px "DM Mono",monospace; }
+.wg-drift-progress span { opacity:.35;transition:opacity .25s; }
+.wg-drift-progress span.active { opacity:1;color:#7657b9; }
+.wg-drift-footerline { position:absolute;z-index:8;left:5%;right:5%;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:9px "DM Mono",monospace;letter-spacing:.1em;color:#6f6681; }
+.wg-drift-footerline a { display:flex;align-items:center;gap:8px;color:#382c53; }
+.wg-drift-story { min-height:570px;padding:130px 12%;background:#eee9f8; }
+.wg-drift-story-inner { max-width:900px;margin:auto;position:relative; }
+.wg-drift-story h2 { margin:28px 0;font-size:clamp(52px,8vw,112px);line-height:.91;letter-spacing:-.085em;font-weight:600;color:#201a31; }
+.wg-drift-story p { max-width:510px;color:#6c637e;font-size:17px;line-height:1.8; }
+.wg-drift-story-mark { position:absolute;right:5%;bottom:-20px;font-size:clamp(100px,20vw,250px);font-weight:700;letter-spacing:-.12em;color:rgba(92,66,147,.09); }
+.wg-drift-story-mark span { color:#806bc5; }
+.wg-drift-features { display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:100px 9%;background:#dcd2ef; }
+.wg-drift-features article { border-top:1px solid rgba(32,26,49,.25);padding-top:20px; }
+.wg-drift-features span { font:10px "DM Mono",monospace;letter-spacing:.1em;color:#78699a; }
+.wg-drift-features h3 { margin:28px 0 12px;font-size:25px;letter-spacing:-.055em;color:#211a32; }
+.wg-drift-features p { color:#6d637f;font-size:13px;line-height:1.7; }
+.wg-drift-footer { display:flex;align-items:center;justify-content:space-between;padding:28px 5%;background:#dcd2ef;border-top:1px solid rgba(32,26,49,.12); }
+.wg-drift-footer>span,.wg-drift-footer>a:last-child { font:9px "DM Mono",monospace;letter-spacing:.1em;color:#645a79; }
+.wg-drift-footer>a:last-child { display:flex;gap:8px;align-items:center; }
+@media(max-width:850px) {
+  .wg-drift-view { min-height:680px; }
+  .wg-drift-header { top:17px;left:18px;right:18px; }
+  .wg-drift-header nav { gap:12px;font-size:8px; }
+  .wg-drift-header nav a:not(.wg-drift-enter) { display:none; }
+  .wg-drift-hero-copy { left:8%;top:18%;width:75%; }
+  .wg-drift-hero-copy h1 { font-size:clamp(42px,9vw,68px); }
+  .wg-drift-hero-copy p { max-width:300px;font-size:13px; }
+  .wg-drift-3d { top:36%;right:-3%;width:75%;height:54%;opacity:.9; }
+  .wg-drift-word-wrap { left:5%;bottom:11%;width:90%; }
+  .wg-drift-word { font-size:clamp(60px,14vw,115px); }
+  .wg-drift-chapter { right:5%;bottom:18%;width:min(280px,62%);padding:15px 17px; }
+  .wg-drift-chapter h2 { font-size:23px; }
+  .wg-drift-chapter p { font-size:11px; }
+  .wg-drift-progress { display:none; }
+  .wg-drift-footerline { left:18px;right:18px;bottom:15px;font-size:7px; }
+  .wg-drift-footerline span:nth-child(2) { display:none; }
+  .wg-drift-story { padding:85px 8%;min-height:460px; }
+  .wg-drift-story h2 { font-size:clamp(48px,10vw,70px); }
+  .wg-drift-story p { font-size:14px; }
+  .wg-drift-features { grid-template-columns:1fr;gap:32px;padding:65px 8%; }
+  .wg-drift-footer { padding:22px 18px; }
+  .wg-drift-footer>span { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .wg-drift-sky,.wg-drift-scroll svg,.wg-drift-word { animation:none; }
+}
+
+
+/* WHYGRAPH LANDING TYPOGRAPHY — editorial display + clean readable body */
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
+
+.wg-drift {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.wg-drift .wg-drift-logo,
+.wg-drift .wg-drift-hero-copy h1,
+.wg-drift .wg-drift-word,
+.wg-drift .wg-drift-chapter h2,
+.wg-drift .wg-drift-story h2,
+.wg-drift .wg-drift-story-mark,
+.wg-drift .wg-drift-features h3 {
+  font-family: "Sora", "Manrope", sans-serif !important;
+}
+.wg-drift .wg-drift-hero-copy h1 {
+  font-weight: 600;
+  letter-spacing: -0.075em;
+}
+.wg-drift .wg-drift-word {
+  font-weight: 700;
+  letter-spacing: -0.085em;
+}
+.wg-drift .wg-drift-chapter h2,
+.wg-drift .wg-drift-story h2 {
+  font-weight: 600;
+  letter-spacing: -0.065em;
+}
+.wg-drift .wg-drift-hero-copy p,
+.wg-drift .wg-drift-chapter p,
+.wg-drift .wg-drift-story p,
+.wg-drift .wg-drift-features p {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.wg-drift .wg-drift-eyebrow,
+.wg-drift .wg-drift-header nav,
+.wg-drift .wg-drift-scroll,
+.wg-drift .wg-drift-graph-label,
+.wg-drift .wg-drift-chapter > span,
+.wg-drift .wg-drift-progress,
+.wg-drift .wg-drift-footerline,
+.wg-drift .wg-drift-features article > span,
+.wg-drift .wg-drift-footer > span,
+.wg-drift .wg-drift-footer > a:last-child {
+  font-family: "DM Mono", monospace !important;
+}
+

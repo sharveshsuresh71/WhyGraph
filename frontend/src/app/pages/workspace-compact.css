@@ -1,0 +1,171 @@
+
+/* WhyGraph compact Flowmead-inspired workspace */
+.wg-app {
+  --wg-blue:#1b48e8; --wg-navy:#12319e; --wg-green:#79b98a;
+  height:100dvh; min-height:560px; overflow:hidden;
+  background:#f3f5fa; color:#0b1020;
+}
+.wg-sidebar {
+  width:218px; padding:17px 12px 12px; background:#fff;
+  border-right:1px solid #e6eaf2; box-shadow:3px 0 20px rgba(20,38,90,.035);
+}
+.wg-side-brand { padding:0 8px 15px; font-size:19px; letter-spacing:-.7px; color:#10172b; }
+.wg-side-logo { width:34px;height:34px;border:0;border-radius:10px;background:#1b48e8;color:#fff;box-shadow:none; }
+.wg-workspace { padding:8px;border-radius:9px;border-color:#e8ebf2;box-shadow:none; }
+.wg-workspace-avatar,.wg-profile-avatar { width:30px;height:30px;border-radius:8px;background:#1b48e8; }
+.wg-workspace strong,.wg-profile strong {font-size:11px}
+.wg-workspace small,.wg-profile small {font-size:9px}
+.wg-nav-scroll {padding-top:17px}
+.wg-nav-section {margin-bottom:17px}
+.wg-nav-section>p {font-size:8px;letter-spacing:1.3px;margin-bottom:6px}
+.wg-side-link {padding:9px 10px;margin:2px 0;border-radius:8px;font-size:11px;gap:10px}
+.wg-side-link.selected {background:#edf2ff;border-color:#dce5ff;color:#1740c4;box-shadow:inset 3px 0 #1b48e8}
+.wg-side-link.selected svg {color:#1b48e8}
+.wg-sidebar-bottom {padding-top:9px}
+.wg-privacy {padding:7px 5px 10px;font-size:9px}
+.wg-profile {padding:8px 5px 2px}
+.wg-main {width:calc(100% - 218px);height:100dvh;min-height:0;margin-left:218px;display:flex;flex-direction:column;overflow:hidden}
+.wg-topbar {height:54px;min-height:54px;padding:0 22px;background:rgba(255,255,255,.94);border-bottom:1px solid #e8ebf2}
+.wg-breadcrumb,.wg-breadcrumb-sep {font-size:10px}
+.wg-current-page {font-size:11px;color:#14234a}
+.wg-search-trigger {min-width:190px;padding:7px 10px;border-radius:7px;background:#f7f8fb;font-size:10px}
+.wg-icon-button {width:31px;height:31px;border-radius:8px}
+.wg-top-avatar {width:29px;height:29px;border-radius:50%;background:#1b48e8}
+.wg-content {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:none;margin:0;padding:17px 22px 22px;scrollbar-gutter:stable}
+.wg-welcome {min-height:102px;margin-bottom:12px;padding:17px 20px;border:1px solid #e4e9f2;border-radius:10px;background:linear-gradient(110deg,#fff 45%,#eaf0ff);box-shadow:none}
+.wg-welcome:after {font-size:112px;right:18px;bottom:-30px;color:rgba(27,72,232,.055)}
+.wg-overline,.wg-card-kicker {font-size:8px;letter-spacing:1.2px;color:#1b48e8}
+.wg-welcome h1 {margin:7px 0 5px;font:600 clamp(25px,2.4vw,34px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-1.2px;color:#0b1020}
+.wg-welcome h1 span {color:#1b48e8}
+.wg-welcome p {font-size:10px;line-height:1.45;color:#64708a}
+.wg-import-button,.wg-primary-button {padding:9px 12px;border:0;border-radius:6px;background:#111827;color:#fff;font-size:10px}
+.wg-stats {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.wg-stat-card {min-height:82px;padding:10px 12px;border-radius:9px;box-shadow:none;background:#fff;border-color:#e7ebf2}
+.wg-stat-icon {width:26px;height:26px;border-radius:7px}
+.wg-stat-icon svg {width:14px;height:14px}
+.wg-stat-value {margin-top:4px;font-size:21px;line-height:1}
+.wg-stat-label {font-size:9px;margin-top:3px}
+.wg-stat-change {top:12px;right:10px;font-size:8px}
+.wg-dashboard-grid {grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:10px}
+.wg-glass-card {padding:13px;border-radius:10px;box-shadow:none;border-color:#e5e9f1;background:#fff}
+.wg-card-heading h2 {font:600 15px "Newsreader",Georgia,serif;letter-spacing:-.25px;margin-top:4px}
+.wg-graph-card {min-height:0;height:282px}
+.wg-graph-scene {height:194px;margin:5px -4px 0;background:radial-gradient(ellipse at center,#e5edff,#fff 72%)}
+.wg-graph-legend {gap:12px;padding:4px 4px 0}
+.wg-graph-legend span {font-size:8px}
+.wg-ask-card {min-height:282px;justify-content:flex-start;gap:8px}
+.wg-ask-icon {width:32px;height:32px;border-radius:8px;background:#edf2ff;color:#1b48e8}
+.wg-ask-card h2 {font:600 24px/1.02 "Newsreader",Georgia,serif;letter-spacing:-.7px;margin:2px 0}
+.wg-ask-card p {font-size:10px;line-height:1.5;margin:0}
+.wg-ask-card form {margin-top:auto}
+.wg-ask-card form input {min-width:0;padding:9px;font-size:10px}
+.wg-ask-card form button {width:32px;height:32px;border-radius:6px;background:#1b48e8}
+.wg-suggestions {font-size:8px}
+.wg-suggestions button {font-size:8px}
+.wg-lower-grid {display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:10px}
+.wg-activity-card,.wg-health-card {min-height:128px}
+.wg-quick-action-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.wg-quick-action-list button {padding:8px;border:1px solid #edf0f5;border-radius:7px;gap:6px}
+.wg-quick-action-list button>span:nth-child(2) {min-width:0}
+.wg-quick-action-list strong {font-size:9px}
+.wg-quick-action-list small {font-size:8px;line-height:1.3}
+.wg-quick-action-icon {width:25px;height:25px;min-width:25px;border-radius:7px}
+.wg-quick-action-list button>svg {width:12px}
+.wg-health-status {padding:8px 0;gap:8px}
+.wg-health-status strong {font-size:9px}
+.wg-health-status small {font-size:8px}
+.wg-health-line {padding:6px 0;font-size:9px}
+.wg-demo-note {margin-top:8px;padding:7px 9px;font-size:8px;border-radius:6px}
+.wg-page {max-width:1480px;margin:0 auto;padding:0 0 12px}
+.wg-page-heading {align-items:center;margin:0 0 13px;gap:12px}
+.wg-page-heading-copy {max-width:800px}
+.wg-page-eyebrow {font-size:8px;letter-spacing:1.2px}
+.wg-eyebrow-icon {width:25px;height:25px;border-radius:7px}
+.wg-page-heading h1 {font:600 clamp(25px,2.4vw,34px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.8px;margin:5px 0}
+.wg-page-heading p {font-size:10px;line-height:1.45}
+.wg-page-heading-action {font-size:10px}
+.wg-panel {padding:14px;border-radius:10px;box-shadow:none;border-color:#e5e9f1;background:#fff}
+.wg-panel-heading h2,.wg-explorer-toolbar h2,.wg-evidence-heading h3,.wg-list-heading h2 {font:600 17px "Newsreader",Georgia,serif;letter-spacing:-.2px}
+.wg-meta-pill {font-size:8px;padding:4px 7px}
+.wg-inline-metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.wg-inline-metrics>div {padding:9px 12px;border:1px solid #e7ebf2;border-radius:8px;background:#fff}
+.wg-inline-metrics span {font-size:8px}
+.wg-inline-metrics strong {font-size:16px}
+.wg-explorer-panel {padding:12px}
+.wg-explorer-toolbar {margin-bottom:4px}
+.wg-explorer-panel .wg-graph-scene {height:min(48vh,390px);min-height:250px}
+.wg-knowledge-layout {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:12px;align-items:start}
+.wg-note-editor .wg-field,.wg-note-editor input,.wg-note-editor textarea {font-size:11px}
+.wg-note-textarea {min-height:120px}
+.wg-form-label {font-size:9px;margin:9px 0 5px}
+.wg-editor-footer {padding-top:9px}
+.wg-editor-footer span {font-size:8px}
+.wg-note-card,.wg-person-card,.wg-decision-card,.wg-connection-card,.wg-health-metric {padding:12px;border-radius:9px;box-shadow:none}
+.wg-note-card {margin-bottom:8px}
+.wg-note-card h3,.wg-person-card h3,.wg-decision-card h3 {font:600 17px "Newsreader",Georgia,serif;margin:8px 0 5px}
+.wg-note-card p,.wg-person-card p,.wg-decision-card p {font-size:10px;line-height:1.5}
+.wg-note-meta,.wg-person-subtitle,.wg-person-confidence {font-size:8px}
+.wg-people-grid,.wg-decision-list,.wg-connection-grid,.wg-health-grid {gap:9px}
+.wg-people-grid {grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.wg-decision-card {gap:12px}
+.wg-decision-index {width:28px;height:28px;font-size:10px}
+.wg-decision-links {margin-top:8px}
+.wg-decision-link {font-size:9px;padding:5px 0}
+.wg-alert,.wg-notice-banner,.wg-data-notice {padding:8px 10px;font-size:9px;border-radius:7px}
+.wg-page-footnote {font-size:8px;margin-top:10px}
+.wg-query-details {margin-top:10px}
+.wg-query-details summary {font-size:10px;padding:9px}
+.wg-query-details pre {font-size:9px;max-height:160px;overflow:auto}
+.wg-empty-state {padding:22px}
+.wg-empty-state h3 {font:600 18px "Newsreader",Georgia,serif}
+.wg-empty-state p {font-size:10px}
+.wg-graph-caption {font-size:9px}
+.wg-graph-legend {font-size:9px}
+.wg-graph-scene {border-radius:8px}
+.wg-sidebar-overlay {z-index:25}
+@media (max-height:760px) and (min-width:901px) {
+  .wg-content {padding-top:12px;padding-bottom:14px}
+  .wg-welcome {min-height:88px;padding:12px 17px;margin-bottom:8px}
+  .wg-stats {margin-bottom:8px}
+  .wg-stat-card {min-height:72px;padding:8px 10px}
+  .wg-graph-card,.wg-ask-card {height:248px;min-height:248px}
+  .wg-graph-scene {height:164px}
+  .wg-lower-grid {margin-top:8px}
+}
+@media (max-width:1100px) {
+  .wg-sidebar {width:196px}
+  .wg-main {width:calc(100% - 196px);margin-left:196px}
+  .wg-dashboard-grid {grid-template-columns:minmax(0,1.25fr) minmax(210px,.8fr)}
+  .wg-content {padding-left:15px;padding-right:15px}
+}
+@media (max-width:900px) {
+  .wg-app {height:100dvh}
+  .wg-sidebar {width:245px;transform:translateX(-105%);transition:transform .22s ease}
+  .wg-sidebar.open {transform:translateX(0)}
+  .wg-main {width:100%;margin-left:0}
+  .wg-topbar {padding:0 14px}
+  .wg-menu-button {display:grid}
+  .wg-content {padding:13px}
+  .wg-dashboard-grid {grid-template-columns:minmax(0,1.2fr) minmax(200px,.8fr)}
+  .wg-lower-grid {grid-template-columns:1fr}
+  .wg-activity-card,.wg-health-card {min-height:unset}
+}
+@media (max-width:620px) {
+  .wg-topbar {height:50px;min-height:50px}
+  .wg-search-trigger {min-width:0;width:34px;height:32px;justify-content:center;padding:0}
+  .wg-search-trigger span,.wg-search-trigger kbd {display:none}
+  .wg-top-actions {gap:6px}
+  .wg-breadcrumb {display:none}
+  .wg-dashboard-grid,.wg-knowledge-layout {grid-template-columns:1fr}
+  .wg-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-welcome {align-items:flex-start;flex-direction:column;gap:10px}
+  .wg-welcome h1 {font-size:29px}
+  .wg-graph-card {height:260px}
+  .wg-graph-scene {height:170px}
+  .wg-ask-card {min-height:220px}
+  .wg-quick-action-list {grid-template-columns:1fr}
+  .wg-page-heading {align-items:flex-start;flex-direction:column}
+  .wg-page-heading-action {align-self:flex-start}
+  .wg-inline-metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wg-inline-metrics>div {padding:8px}
+}
