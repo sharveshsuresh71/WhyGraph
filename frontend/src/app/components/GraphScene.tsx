@@ -122,7 +122,7 @@ export default function GraphScene() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("http://127.0.0.1:8000/api/graph", {
+    fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/graph`, {
       signal: controller.signal,
     })
       .then((response) => {
@@ -201,4 +201,5 @@ export default function GraphScene() {
     </div>
   );
 }
+
 

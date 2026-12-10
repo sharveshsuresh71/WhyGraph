@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+﻿import { useEffect, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import {
   Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit,
   CheckCircle2, Clock3, Database, Download, FileText, GitBranch, Info,
@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import GraphScene from "../components/GraphScene";
 
-const API = "http://127.0.0.1:8000";
+const API = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 type GraphNode = {
   id: string;
@@ -179,7 +179,7 @@ export default function WorkspacePages({
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.detail || "Could not save note.");
-      setMessage(`Saved “${title.trim()}” to your local graph.`);
+      setMessage(`Saved â€œ${title.trim()}â€ to your local graph.`);
       setTitle("");
       setContent("");
       await loadNotes();
@@ -271,7 +271,7 @@ export default function WorkspacePages({
               <div className="wg-ask-form-footer">
                 <span><LockKeyhole size={13} /> Queried against your local Relate graph</span>
                 <button className="wg-primary-button" type="submit" disabled={askLoading || !question.trim()}>
-                  {askLoading ? "Searching graph…" : "Ask graph"} <ArrowUpRight size={16} />
+                  {askLoading ? "Searching graphâ€¦" : "Ask graph"} <ArrowUpRight size={16} />
                 </button>
               </div>
             </form>
@@ -331,8 +331,8 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="VISUAL KNOWLEDGE MAP" title="Explore your connections" description="Move through the people, notes, decisions and topics stored in your Relate graph." icon={Network} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh graph</button>} />
         <div className="wg-inline-metrics">
-          <div><span>Nodes</span><strong>{graph?.node_count ?? "—"}</strong></div>
-          <div><span>Relationships</span><strong>{graph?.relationship_count ?? "—"}</strong></div>
+          <div><span>Nodes</span><strong>{graph?.node_count ?? "â€”"}</strong></div>
+          <div><span>Relationships</span><strong>{graph?.relationship_count ?? "â€”"}</strong></div>
           <div><span>Storage</span><strong>Local Relate</strong></div>
         </div>
         <Panel className="wg-explorer-panel">
@@ -358,8 +358,8 @@ export default function WorkspacePages({
               <label className="wg-form-label" htmlFor="wg-note-title">Title</label>
               <input id="wg-note-title" className="wg-field" value={title} onChange={e => setTitle(e.target.value)} placeholder="Give this note a clear title" required maxLength={200}/>
               <label className="wg-form-label" htmlFor="wg-note-content">Your note</label>
-              <textarea id="wg-note-content" className="wg-field wg-note-textarea" value={content} onChange={e => setContent(e.target.value)} placeholder="Write an idea, decision, connection or context worth remembering…" required rows={7} maxLength={100000}/>
-              <div className="wg-editor-footer"><span>{content.length.toLocaleString()} / 100,000 characters</span><button className="wg-primary-button" type="submit" disabled={saving || !title.trim() || !content.trim()}>{saving ? "Saving…" : "Save to graph"}<Plus size={16}/></button></div>
+              <textarea id="wg-note-content" className="wg-field wg-note-textarea" value={content} onChange={e => setContent(e.target.value)} placeholder="Write an idea, decision, connection or context worth rememberingâ€¦" required rows={7} maxLength={100000}/>
+              <div className="wg-editor-footer"><span>{content.length.toLocaleString()} / 100,000 characters</span><button className="wg-primary-button" type="submit" disabled={saving || !title.trim() || !content.trim()}>{saving ? "Savingâ€¦" : "Save to graph"}<Plus size={16}/></button></div>
             </form>
             {message && <div className="wg-alert success"><CheckCircle2 size={17}/>{message}</div>}
             {noteError && <div className="wg-alert error"><XCircle size={17}/>{noteError}</div>}
@@ -367,7 +367,7 @@ export default function WorkspacePages({
           </Panel>
           <div className="wg-notes-column">
             <div className="wg-list-heading"><div><span className="wg-card-kicker">YOUR RECORDS</span><h2>Saved notes <span>{notes.length}</span></h2></div><button className="wg-icon-action" onClick={() => void loadNotes()} aria-label="Refresh notes"><RefreshCw size={16}/></button></div>
-            {notesLoading && <div className="wg-loading-line"><span/>Loading notes from Relate…</div>}
+            {notesLoading && <div className="wg-loading-line"><span/>Loading notes from Relateâ€¦</div>}
             {noteError && <div className="wg-alert error"><XCircle size={16}/>{noteError}</div>}
             {!notesLoading && notes.length === 0 && <Panel><EmptyState icon={FileText} title="Your library is ready" description="Create your first note. It will appear here after it is saved to Relate."/></Panel>}
             {notes.map(note => (
@@ -392,7 +392,7 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="PEOPLE IN YOUR GRAPH" title="People" description="See the people represented in your records and the relationships attached to them." icon={Users} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh</button>}/>
         {graphError && <div className="wg-alert error"><XCircle size={16}/>{graphError}</div>}
-        {graphLoading && <div className="wg-loading-line"><span/>Reading people from Relate…</div>}
+        {graphLoading && <div className="wg-loading-line"><span/>Reading people from Relateâ€¦</div>}
         <div className="wg-people-grid">
           {people.map(person => {
             const links = edges.filter(e => e.source === person.id || e.target === person.id);
@@ -408,7 +408,7 @@ export default function WorkspacePages({
                   })}
                   {links.length === 0 && <span className="wg-muted-copy">No linked records found.</span>}
                 </div>
-                {person.properties.confidence && <div className="wg-person-confidence">Confidence · {person.properties.confidence}</div>}
+                {person.properties.confidence && <div className="wg-person-confidence">Confidence Â· {person.properties.confidence}</div>}
               </article>
             );
           })}
@@ -459,7 +459,7 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="CONNECTION DISCOVERY" title="Forgotten connections" description="Find records with few graph links that may be worth reviewing or connecting." icon={Waypoints} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Recheck</button>}/>
         <div className="wg-notice-banner"><Info size={17}/><span>This is a simple graph-degree heuristic. A low connection count does not mean you have forgotten something.</span></div>
-        <div className="wg-inline-metrics"><div><span>Review candidates</span><strong>{isolated.length}</strong></div><div><span>Graph records</span><strong>{nodes.length}</strong></div><div><span>Method</span><strong>Degree ≤ 1</strong></div></div>
+        <div className="wg-inline-metrics"><div><span>Review candidates</span><strong>{isolated.length}</strong></div><div><span>Graph records</span><strong>{nodes.length}</strong></div><div><span>Method</span><strong>Degree â‰¤ 1</strong></div></div>
         <div className="wg-review-grid">
           {isolated.map(({ node, degree }) => (
             <article className="wg-review-card" key={node.id}>
@@ -488,7 +488,7 @@ export default function WorkspacePages({
       <div className="wg-page">
         <PageHeading eyebrow="DATABASE INSPECTION" title="Graph health" description="A structural snapshot of the graph returned by your local Relate API." icon={Activity} action={<button className="wg-secondary-button" onClick={() => void loadGraph()}><RefreshCw size={15}/> Refresh metrics</button>}/>
         {graphError && <div className="wg-alert error"><XCircle size={16}/>{graphError}</div>}
-        {graphLoading && <div className="wg-loading-line"><span/>Checking graph structure…</div>}
+        {graphLoading && <div className="wg-loading-line"><span/>Checking graph structureâ€¦</div>}
         {graph && <>
           <div className="wg-health-metrics">
             <article><span className="wg-health-metric-icon violet"><Network size={18}/></span><span className="wg-field-caption">TOTAL NODES</span><strong>{graph.node_count}</strong><small>Records in the graph</small></article>
@@ -521,7 +521,7 @@ export default function WorkspacePages({
             <p className="wg-import-description">Select a file from your device. Its contents are read in this browser and sent to your local WhyGraph backend.</p>
             <label className={`wg-file-drop ${importing ? "is-loading" : ""}`}>
               <input type="file" accept=".md,.markdown,.txt,.html,.htm" onChange={importFile} disabled={importing}/>
-              <span className="wg-file-button"><Upload size={16}/> {importing ? "Importing file…" : "Browse files"}</span>
+              <span className="wg-file-button"><Upload size={16}/> {importing ? "Importing fileâ€¦" : "Browse files"}</span>
               <span className="wg-file-hint">or choose a file from your computer</span>
             </label>
             <div className="wg-supported-formats"><span>SUPPORTED FORMATS</span><MetaPill>MD</MetaPill><MetaPill>TXT</MetaPill><MetaPill>HTML bookmarks</MetaPill></div>
@@ -546,7 +546,7 @@ export default function WorkspacePages({
         <PageHeading eyebrow="PRIVACY AND CONTROL" title="Settings" description="Understand where your knowledge lives and export the graph when you need it." icon={ShieldCheck}/>
         <div className="wg-settings-grid">
           <Panel className="wg-setting-card"><span className="wg-setting-icon green"><LockKeyhole size={20}/></span><span className="wg-card-kicker">STORAGE</span><h2>Local-first by design</h2><p>WhyGraph connects to the local Relate database through the configured backend. The current workflow does not require a cloud account.</p><MetaPill tone="green">Local backend</MetaPill></Panel>
-          <Panel className="wg-setting-card"><span className="wg-setting-icon violet"><Database size={20}/></span><span className="wg-card-kicker">GRAPH ENGINE</span><h2>Relate database</h2><p>Your graph nodes and relationships are stored in the persistent Relate store used by the backend.</p><button className="wg-text-action" onClick={() => void loadGraph()}>Check graph status <ArrowRight size={15}/></button>{graph && <MetaPill tone="green">{graph.node_count} nodes · {graph.relationship_count} edges</MetaPill>}</Panel>
+          <Panel className="wg-setting-card"><span className="wg-setting-icon violet"><Database size={20}/></span><span className="wg-card-kicker">GRAPH ENGINE</span><h2>Relate database</h2><p>Your graph nodes and relationships are stored in the persistent Relate store used by the backend.</p><button className="wg-text-action" onClick={() => void loadGraph()}>Check graph status <ArrowRight size={15}/></button>{graph && <MetaPill tone="green">{graph.node_count} nodes Â· {graph.relationship_count} edges</MetaPill>}</Panel>
           <Panel className="wg-setting-card wg-export-card"><span className="wg-setting-icon blue"><Download size={20}/></span><span className="wg-card-kicker">PORTABILITY</span><h2>Export your graph</h2><p>Download the current graph response as a JSON file containing the available nodes and relationships.</p><button className="wg-primary-button" onClick={() => void exportGraph()}>Export JSON <Download size={16}/></button>{exportError && <div className="wg-alert error"><XCircle size={15}/>{exportError}</div>}</Panel>
         </div>
         <Panel className="wg-transparency-panel"><div className="wg-panel-icon violet"><Info size={18}/></div><div><h3>Data transparency</h3><p>The demonstration graph includes fictional sample records. Imported and manually created notes are saved as graph records. Review evidence labels before treating demo content as personal history.</p></div></Panel>
@@ -562,3 +562,4 @@ export default function WorkspacePages({
     </div>
   );
 }
+

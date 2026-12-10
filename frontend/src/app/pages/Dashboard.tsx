@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import {
   ArrowUpRight, Bell, BookOpen, BrainCircuit, ChevronDown, CircleHelp,
   Clock3, Command, FileText, GitBranch, HeartPulse, LayoutDashboard,
@@ -39,7 +39,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("http://127.0.0.1:8000/api/dashboard", { signal: controller.signal })
+    fetch(`${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/dashboard`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Dashboard API unavailable");
         return response.json();
@@ -194,3 +194,4 @@ export default function Dashboard() {
     </main>
   );
 }
+
