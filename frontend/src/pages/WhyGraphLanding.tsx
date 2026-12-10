@@ -4,6 +4,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Line, OrbitControls } from "@react-three/drei";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import "./WhyGraphLanding.css";
+import WhyGraphLandingAssistant from "./WhyGraphLandingAssistant";
 
 type Point3 = [number, number, number];
 
@@ -20,14 +21,17 @@ const edges: [number, number][] = [
 
 function KnowledgeGraph() {
   const root = useRef<THREE.Group>(null);
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!root.current) return;
-    root.current.rotation.y += delta * 0.12;
-    root.current.rotation.x = Math.sin(Date.now() * 0.00025) * 0.08;
+
+    const elapsed = state.clock.elapsedTime;
+    root.current.rotation.y += Math.min(delta, 0.05) * 0.52;
+    root.current.rotation.x = Math.sin(elapsed * 0.35) * 0.09;
+    root.current.rotation.z = Math.sin(elapsed * 0.22) * 0.035;
   });
 
   return (
-    <Float speed={1.05} rotationIntensity={0.12} floatIntensity={0.22}>
+    <Float speed={1.45} rotationIntensity={0.12} floatIntensity={0.22}>
       <group ref={root}>
         <mesh>
           <icosahedronGeometry args={[1.08, 2]} />
@@ -94,7 +98,7 @@ export default function WhyGraphLanding() {
       frame = requestAnimationFrame(() => {
         if (!track.current) return;
 
-        const scrollTop = document.scrollingElement?.scrollTop ?? window.scrollY;
+        const scrollTop = window.scrollY;
         const trackTop = track.current.getBoundingClientRect().top + scrollTop;
         const distance = Math.max(1, track.current.offsetHeight - window.innerHeight);
         const nextProgress = clamp((scrollTop - trackTop) / distance);
@@ -104,14 +108,12 @@ export default function WhyGraphLanding() {
     };
 
     update();
-    window.addEventListener("scroll", update, { passive: true, capture: true });
-    document.addEventListener("scroll", update, { passive: true, capture: true });
+    window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update, true);
-      document.removeEventListener("scroll", update, true);
+      window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, []);
@@ -120,7 +122,7 @@ export default function WhyGraphLanding() {
   const chapter = chapters[chapterIndex];
   const introOpacity = 1 - clamp(progress / 0.2);
   const chapterOpacity = clamp((progress - 0.13) / 0.12);
-  const chapterOut = 1 - clamp((progress - 0.88) / 0.1);
+  const chapterOut = 1;
 
   return (
     <main className="wg-drift">
@@ -149,21 +151,21 @@ export default function WhyGraphLanding() {
           </div>
 
           <div className="wg-drift-3d" aria-label="Animated 3D knowledge graph">
-            <Canvas camera={{ position: [0, 0, 4.8], fov: 42 }} dpr={[1, 1.7]} gl={{ alpha: true, antialias: true }}>
+            <Canvas frameloop="always" camera={{ position: [0, 0, 4.8], fov: 42 }} dpr={[1, 1.7]} gl={{ alpha: true, antialias: true }}>
               <ambientLight intensity={1.5} />
               <pointLight position={[3, 3, 4]} intensity={24} color="#d8c8ff" />
               <pointLight position={[-3, -2, 2]} intensity={12} color="#8b78d7" />
               <KnowledgeGraph />
-              <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.2} />
+              <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.8} />
             </Canvas>
             <span className="wg-drift-graph-label">A LIVING MAP OF YOUR IDEAS</span>
           </div>
 
           <div className="wg-drift-word-wrap">
-            <div className="wg-drift-word" key={chapter.word}>{chapter.word}</div>
+            <div className="wg-drift-word" key={`${chapter.word}-${chapterIndex}`}>{chapter.word}</div>
           </div>
 
-          <div className="wg-drift-chapter" style={{ opacity: chapterOpacity * chapterOut }}>
+          <div className="wg-drift-chapter" key={chapter.number} style={{ opacity: chapterOpacity * chapterOut }}>
             <span>{chapter.number} / 03&nbsp;&nbsp; {chapter.label}</span>
             <h2>{chapter.title}</h2>
             <p>{chapter.body}</p>
@@ -203,8 +205,13 @@ export default function WhyGraphLanding() {
         <span>YOUR MEMORIES HAVE CONNECTIONS.</span>
         <a href="#app">OPEN WORKSPACE <ArrowUpRight size={14} /></a>
       </footer>
+          <WhyGraphLandingAssistant />
     </main>
   );
 }
+
+
+
+
 
 

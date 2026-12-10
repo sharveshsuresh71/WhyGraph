@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 .wg-drift {
   --ink: #201a31;
@@ -6,7 +6,7 @@
   --purple: #7558bb;
   width: 100%;
   min-height: 100vh;
-  overflow: clip;
+  overflow: visible;
   color: var(--ink);
   background: #eee9f8;
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
@@ -14,6 +14,7 @@
 .wg-drift * { box-sizing: border-box; }
 .wg-drift a { color: inherit; text-decoration: none; }
 .wg-drift-track { height: 520vh; position: relative; background: #e9e3f6; }
+.wg-drift-track > .wg-drift-view { will-change: transform; }
 .wg-drift-view {
   position: sticky; top: 0; height: 100svh; min-height: 640px;
   overflow: hidden; isolation: isolate;
@@ -66,7 +67,7 @@
 .wg-drift-progress span.active { opacity:1;color:#7657b9; }
 .wg-drift-footerline { position:absolute;z-index:8;left:5%;right:5%;bottom:22px;display:flex;justify-content:space-between;align-items:center;font:9px "DM Mono",monospace;letter-spacing:.1em;color:#6f6681; }
 .wg-drift-footerline a { display:flex;align-items:center;gap:8px;color:#382c53; }
-.wg-drift-story { min-height:570px;padding:130px 12%;background:#eee9f8; }
+.wg-drift-story { position: relative; z-index: 2; isolation: isolate; min-height:570px;padding:130px 12%;background:#eee9f8; }
 .wg-drift-story-inner { max-width:900px;margin:auto;position:relative; }
 .wg-drift-story h2 { margin:28px 0;font-size:clamp(52px,8vw,112px);line-height:.91;letter-spacing:-.085em;font-weight:600;color:#201a31; }
 .wg-drift-story p { max-width:510px;color:#6c637e;font-size:17px;line-height:1.8; }
@@ -109,7 +110,7 @@
 }
 
 
-/* WHYGRAPH LANDING TYPOGRAPHY — editorial display + clean readable body */
+/* WHYGRAPH LANDING TYPOGRAPHY â€” editorial display + clean readable body */
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap");
 
 .wg-drift {
@@ -169,3 +170,532 @@
   display: block;
   border-radius: 50%;
 }
+
+
+/* =========================================
+   WHYGRAPH LANDING REPAIR - MOTION SYSTEM
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+.wg-drift {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: #eee9f8;
+}
+
+.wg-drift-track {
+  position: relative;
+  height: 420vh;
+  min-height: 2800px;
+  background: #e9e3f6;
+}
+
+.wg-drift-view {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #f5f1fc,
+    #e7def6 48%,
+    #d8ccef
+  );
+}
+
+.wg-drift-sky {
+  z-index: -1;
+  animation: wg-sky-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.wg-drift-orbit-a {
+  animation: wg-orbit-a 36s linear infinite;
+}
+
+.wg-drift-orbit-b {
+  animation: wg-orbit-b 28s linear infinite reverse;
+}
+
+@keyframes wg-orbit-a {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.035); }
+}
+
+@keyframes wg-orbit-b {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wg-drift-hero-copy {
+  z-index: 5;
+  will-change: opacity, transform;
+}
+
+.wg-drift-hero-copy h1 {
+  animation: wg-hero-reveal 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.wg-drift-hero-copy p {
+  animation: wg-hero-reveal .9s .16s both;
+}
+
+.wg-drift-eyebrow {
+  animation: wg-hero-reveal .8s both;
+}
+
+@keyframes wg-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wg-drift-3d {
+  z-index: 2;
+  animation: wg-graph-entrance 1.3s cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes wg-graph-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wg-drift-word {
+  animation:
+    wg-word-in .85s cubic-bezier(.2,.8,.2,1) both,
+    wg-word-breathe 7s ease-in-out 1s infinite alternate;
+  will-change: opacity, transform;
+}
+
+@keyframes wg-word-breathe {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+.wg-drift-scroll svg {
+  animation: wg-arrow-bob 1.5s ease-in-out infinite;
+}
+
+@keyframes wg-arrow-bob {
+  50% { transform: translateY(5px); }
+}
+
+.wg-drift-chapter {
+  z-index: 6;
+  will-change: opacity, transform;
+}
+
+.wg-drift-header,
+.wg-drift-footerline,
+.wg-drift-progress {
+  z-index: 10;
+}
+
+/* Keep story and capabilities visible after the animated hero. */
+.wg-drift-story,
+.wg-drift-features,
+.wg-drift-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   NEON WHYGRAPH AI ASSISTANT
+   ========================================= */
+
+.wg-ai-root {
+  position: fixed;
+  inset: auto 26px 25px auto;
+  z-index: 99999;
+  font-family: "Manrope", sans-serif;
+}
+
+.wg-ai-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 55px;
+  padding: 0 20px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 40px;
+  background: linear-gradient(130deg,#9b6aff,#7044c5 55%,#49308c);
+  box-shadow:
+    0 0 18px rgba(139,91,255,.35),
+    0 8px 35px rgba(70,42,125,.28);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.wg-ai-launcher:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 30px rgba(139,91,255,.6),
+    0 12px 40px rgba(70,42,125,.3);
+}
+
+.wg-ai-launcher.is-open {
+  width: 52px;
+  min-height: 52px;
+  padding: 0;
+}
+
+.wg-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 28px));
+  height: min(570px, calc(100dvh - 115px));
+  min-height: 350px;
+  overflow: hidden;
+  border: 1px solid rgba(158,125,222,.42);
+  border-radius: 22px;
+  background: rgba(250,247,255,.97);
+  box-shadow:
+    0 0 45px rgba(135,91,220,.19),
+    0 25px 90px rgba(37,23,68,.22);
+  backdrop-filter: blur(25px);
+  animation: wg-ai-enter .25s ease-out both;
+}
+
+@keyframes wg-ai-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wg-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px;
+  color: white;
+  background: linear-gradient(120deg,#34214f,#6944a4 65%,#8d65ce);
+}
+
+.wg-ai-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.wg-ai-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 13px;
+  background: rgba(255,255,255,.13);
+}
+
+.wg-ai-brand strong {
+  display: block;
+  font-size: 14px;
+}
+
+.wg-ai-brand small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #e6dcfa;
+}
+
+.wg-ai-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #80edb5;
+  box-shadow: 0 0 10px #80edb5;
+}
+
+.wg-ai-close {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  cursor: pointer;
+}
+
+.wg-ai-intro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 17px;
+  color: #7655ae;
+  border-bottom: 1px solid #eee6f8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.wg-ai-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.wg-ai-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.wg-ai-message.user {
+  justify-content: flex-end;
+}
+
+.wg-ai-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(140deg,#a17ce1,#6845ae);
+}
+
+.wg-ai-bubble {
+  max-width: 84%;
+  padding: 12px 14px;
+  border: 1px solid #ece4f5;
+  border-radius: 13px;
+  background: white;
+  color: #302544;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.wg-ai-message.user .wg-ai-bubble {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(130deg,#805bc0,#62439d);
+}
+
+.wg-ai-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.wg-ai-provider {
+  display: block;
+  margin-top: 9px;
+  color: #927daf;
+  font-size: 9px;
+}
+
+.wg-ai-evidence {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee7f5;
+  font-size: 10px;
+}
+
+.wg-ai-evidence strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #7653b1;
+}
+
+.wg-ai-evidence div {
+  padding: 5px 0;
+  border-bottom: 1px solid #f1edf6;
+}
+
+.wg-ai-thinking {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  color: #7958b5;
+  font-size: 11px;
+}
+
+.wg-ai-spin {
+  animation: wg-ai-rotate 1s linear infinite;
+}
+
+@keyframes wg-ai-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.wg-ai-error {
+  padding: 9px 14px;
+  color: #a43e5c;
+  background: #fff0f3;
+  font-size: 10px;
+}
+
+.wg-ai-form {
+  display: flex;
+  gap: 9px;
+  padding: 13px;
+  border-top: 1px solid #eee6f6;
+  background: white;
+}
+
+.wg-ai-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e7def1;
+  border-radius: 12px;
+  outline: none;
+  color: #302544;
+  background: #faf8fd;
+  font-size: 11px;
+}
+
+.wg-ai-form input:focus {
+  border-color: #9b79d2;
+  box-shadow: 0 0 0 3px rgba(139,99,198,.1);
+}
+
+.wg-ai-form button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(140deg,#986de0,#6944aa);
+  cursor: pointer;
+}
+
+.wg-ai-form button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.wg-ai-disclaimer {
+  padding: 0 12px 11px;
+  text-align: center;
+  color: #9689a7;
+  background: white;
+  font-size: 9px;
+}
+
+@media(max-width:600px) {
+  .wg-ai-root {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .wg-ai-launcher {
+    min-height: 50px;
+    padding: 0 15px;
+    font-size: 9px;
+  }
+
+  .wg-ai-panel {
+    right: -2px;
+    bottom: 62px;
+    width: calc(100vw - 24px);
+    height: min(550px, calc(100dvh - 90px));
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .wg-drift-sky,
+  .wg-drift-orbit-a,
+  .wg-drift-orbit-b,
+  .wg-drift-word,
+  .wg-drift-hero-copy h1,
+  .wg-drift-hero-copy p,
+  .wg-drift-3d,
+  .wg-ai-spin {
+    animation: none !important;
+  }
+}
+
+/* WHYGRAPH TARGETED SCROLL AND MOTION REPAIR */
+.wg-drift-chapter {
+  visibility: visible;
+  transition: opacity .55s ease, transform .55s ease;
+  animation: wg-chapter-enter .65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes wg-chapter-enter {
+  from {
+    transform: translateY(18px) scale(.985);
+    filter: blur(3px);
+  }
+  to {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.wg-drift-hero-copy h1 {
+  animation: wg-title-enter 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes wg-title-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Never hide the existing story and capabilities sections */
+.wg-drift-story,
+.wg-drift-features,
+.wg-drift-footer {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+.wg-drift-features {
+  display: grid;
+}
+
+.wg-drift-footer {
+  display: flex;
+}
+
