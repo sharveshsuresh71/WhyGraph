@@ -1,6 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600&family=Space+Mono&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600&family=Space+Mono&display=swap");
 
-/* WhyGraph â€” Driftlab visual system.
+/* WhyGraph Ã¢â‚¬â€ Driftlab visual system.
    Lilac sky, ink #0b0b10, condensed Anton display type, Outfit body,
    Space Mono labels. One stylesheet covers the wgo-* dashboard and the wg-* workspace pages. */
 
@@ -11,8 +11,8 @@
   --display:"Anton",Impact,sans-serif; --body:"Outfit",ui-sans-serif,system-ui,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html,body,#root{width:100%;height:100%;margin:0}
-body{overflow:hidden;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;
+.wgo-app{width:100%;height:100dvh;margin:0}
+.wgo-app{overflow:hidden;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;
   background:radial-gradient(900px 600px at 88% 6%,rgba(255,127,176,.28),transparent 60%),
              radial-gradient(1000px 700px at 8% -4%,rgba(156,123,224,.32),transparent 62%),
              linear-gradient(180deg,#e6e2f8,var(--sky))}
@@ -323,7 +323,7 @@ kbd{font-family:var(--mono);font-size:11px}
 
 
 
-/* WHYGRAPH SIDEBAR FIX â€” stable icon rail, clean spacing, no scrollbar track */
+/* WHYGRAPH SIDEBAR FIX Ã¢â‚¬â€ stable icon rail, clean spacing, no scrollbar track */
 @media (min-width: 821px) {
   .wgo-app { display:flex !important; width:100% !important; min-width:0 !important; overflow:hidden !important; }
   .wgo-sidebar {
@@ -471,3 +471,4 @@ kbd{font-family:var(--mono);font-size:11px}
   --line-soft: rgba(37,42,58,.08);
   --muted: rgba(37,42,58,.68);
 }
+

@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html,body,#root{width:100%;min-width:320px;min-height:100%;margin:0;padding:0}
 html{scroll-behavior:smooth;background:#f1edf8}
-body{min-height:100vh;overflow-x:hidden}
+body{min-height:100vh;overflow-x:clip}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}

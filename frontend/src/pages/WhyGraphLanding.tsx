@@ -88,23 +88,30 @@ export default function WhyGraphLanding() {
 
   useEffect(() => {
     let frame = 0;
+
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (!track.current) return;
-        const rect = track.current.getBoundingClientRect();
-        const distance = rect.height - window.innerHeight;
-        const scrollable = Math.max(1, distance);
-        const nextProgress = clamp(Math.max(0, -rect.top) / scrollable);
+
+        const scrollTop = document.scrollingElement?.scrollTop ?? window.scrollY;
+        const trackTop = track.current.getBoundingClientRect().top + scrollTop;
+        const distance = Math.max(1, track.current.offsetHeight - window.innerHeight);
+        const nextProgress = clamp((scrollTop - trackTop) / distance);
+
         setProgress(nextProgress);
       });
     };
+
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", update, { passive: true, capture: true });
+    document.addEventListener("scroll", update, { passive: true, capture: true });
     window.addEventListener("resize", update);
+
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update, true);
+      document.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
     };
   }, []);
@@ -199,4 +206,5 @@ export default function WhyGraphLanding() {
     </main>
   );
 }
+
 
