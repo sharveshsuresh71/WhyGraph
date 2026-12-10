@@ -11,5 +11,15 @@ export default function App() {
     window.addEventListener("hashchange", handleNavigation);
     return () => window.removeEventListener("hashchange", handleNavigation);
   }, []);
+  useEffect(() => {
+    const value = showDashboard ? "hidden" : "auto";
+    document.documentElement.style.overflowY = value;
+    document.body.style.overflowY = value;
+    return () => {
+      document.documentElement.style.overflowY = "";
+      document.body.style.overflowY = "";
+    };
+  }, [showDashboard]);
   return showDashboard ? <Dashboard /> : <WhyGraphLanding />;
 }
+
