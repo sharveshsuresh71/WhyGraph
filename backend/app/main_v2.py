@@ -1,4 +1,4 @@
-from contextlib import asynccontextmanager
+﻿from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -262,7 +262,7 @@ async def ask_whygraph(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
                     json={
-                        "model": "llama-3.1-8b-instant",
+                        "model": "openai/gpt-oss-20b",
                         "messages": [
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": user_prompt},
@@ -279,7 +279,7 @@ async def ask_whygraph(
         if not answer and GEMINI_API_KEY:
             try:
                 response = await client.post(
-                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
                     params={"key": GEMINI_API_KEY},
                     json={
                         "system_instruction": {"parts": [{"text": system_prompt}]},
@@ -312,3 +312,4 @@ async def ask_whygraph(
         "provider": provider,
         "data_notice": "Answers use only notes saved in your private Neon account.",
     }
+
